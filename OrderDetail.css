@@ -1,0 +1,153 @@
+.success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+}
+.success-icon { font-size: 2rem; flex-shrink: 0; }
+.success-banner strong { font-size: 1rem; color: var(--green); display: block; margin-bottom: 4px; }
+.success-banner p { font-size: 0.875rem; color: var(--text-2); }
+
+.order-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.order-detail-date { font-size: 0.875rem; color: var(--text-2); margin-top: 4px; }
+
+/* Tracker */
+.status-tracker { margin-bottom: 28px; padding: 28px; }
+.tracker-steps {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex: 1;
+}
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-3);
+  z-index: 1;
+  transition: var(--transition);
+}
+.tracker-step.done .step-circle {
+  background: rgba(16,185,129,0.2);
+  border-color: var(--green);
+  color: var(--green);
+}
+.tracker-step.active .step-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+.step-label { font-size: 0.75rem; color: var(--text-3); font-weight: 500; white-space: nowrap; }
+.tracker-step.done .step-label,
+.tracker-step.active .step-label { color: var(--text-2); }
+
+.step-line {
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 18px);
+  right: calc(-50% + 18px);
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.step-line.done { background: var(--green); }
+
+/* Layout */
+.order-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+.order-detail-main { display: flex; flex-direction: column; gap: 20px; }
+.order-detail-sidebar { display: flex; flex-direction: column; }
+
+.detail-section-title {
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Items */
+.order-items-list { display: flex; flex-direction: column; gap: 16px; }
+.order-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.order-detail-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.odi-img-wrap {
+  width: 72px; height: 72px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-3);
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.odi-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+.odi-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.odi-title { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.odi-qty { font-size: 0.8rem; color: var(--text-3); }
+.odi-unit { font-size: 0.8rem; color: var(--text-2); }
+.odi-total { font-weight: 700; font-size: 1rem; font-family: 'Syne', sans-serif; flex-shrink: 0; }
+
+/* Shipping */
+.shipping-info { display: flex; flex-direction: column; gap: 4px; }
+.shipping-info p { font-size: 0.9rem; color: var(--text-2); }
+.shipping-info p strong { color: var(--text); }
+
+/* Summary */
+.summary-rows { display: flex; flex-direction: column; gap: 12px; }
+.summary-row-co { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--text-2); }
+.summary-row-co.total { font-size: 1rem; color: var(--text); margin-top: 4px; }
+.summary-row-co.total strong { font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+.text-green { color: var(--green) !important; font-weight: 600; }
+.text-amber { color: var(--amber) !important; }
+
+.breadcrumb { display: flex; gap: 8px; font-size: 0.825rem; color: var(--text-3); }
+.breadcrumb a { color: var(--text-2); text-decoration: none; }
+.breadcrumb a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .order-detail-layout { grid-template-columns: 1fr; }
+  .order-detail-sidebar { order: -1; }
+  .tracker-steps { overflow-x: auto; padding-bottom: 8px; }
+  .step-label { display: none; }
+}
